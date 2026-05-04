@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/global.css">
+    <title>Add New Product</title>
+</head>
+<body>
+    <div class="container form-container">
+        <header>
+            <h1>Add a New Product</h1>
+            <p>Fill out the details below to add a new product to the catalog.</p>
+        </header>
+
+        <main>
+            <form action="/products/add" method="POST" class="add-product-form">
+                <div class="form-group">
+                    <label for="title">Product Title</label>
+                    <input type="text" id="title" name="title" required placeholder="e.g. Awesome Gadget">
+                </div>
+                <div class="form-group">
+                    <label for="price">Price ($)</label>
+                    <input type="number" id="price" name="price" required step="0.01" min="0" placeholder="e.g. 99.99">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" required rows="4" placeholder="Describe the product..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/" class="cancel-btn">Cancel</a>
+                    <button type="submit" class="submit-btn">Add Product</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

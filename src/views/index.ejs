@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/global.css">
+    <title>Products Page</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><%= pageTitle %></h1>
+            <p><%= description %></p>
+            <a href="/add-product" class="add-product-btn">Add New Product</a>
+        </header>
+
+        <main class="products-grid">
+            <% if (products.length === 0) { %>
+                <p class="no-products">No products found. Start by adding one!</p>
+            <% } else { %>
+                <% products.forEach(product => { %>
+                    <article class="item-container">
+                        <div class="item-details">
+                            <h2 class="item-heading"><%= product.title %></h2>
+                            <p class="item-description"><%= product.description %></p>
+                            <p class="item-price">$<%= product.price %></p>
+                        </div>
+                        <div class="item-actions">
+                            <button class="item-cart-btn">Add To Cart</button>
+                        </div>
+                    </article>
+                <% }) %>
+            <% } %>
+        </main>
+    </div>
+</body>
+</html>
